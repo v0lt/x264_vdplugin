@@ -1,0 +1,69 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="codec.cpp" />
+    <ClCompile Include="config.cpp" />
+    <ClCompile Include="csp.cpp" />
+    <ClCompile Include="driverproc.cpp" />
+    <ClCompile Include="output\output.cpp" />
+    <ClCompile Include="vddriverproc.cpp" />
+    <ClCompile Include="compat\getopt.c">
+      <Filter>compat</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="common.h" />
+    <ClInclude Include="csp.h" />
+    <ClInclude Include="output\output.h" />
+    <ClInclude Include="x264cli.h" />
+    <ClInclude Include="x264vfw.h" />
+    <ClInclude Include="x264vfw_config.h" />
+    <ClInclude Include="..\vd2\h\vd2\plugin\vdinputdriver.h">
+      <Filter>VirtualDub2</Filter>
+    </ClInclude>
+    <ClInclude Include="..\vd2\h\vd2\plugin\vdplugin.h">
+      <Filter>VirtualDub2</Filter>
+    </ClInclude>
+    <ClInclude Include="compat\getopt.h">
+      <Filter>compat</Filter>
+    </ClInclude>
+    <ClInclude Include="..\libx264\include\x264.h">
+      <Filter>libx264</Filter>
+    </ClInclude>
+    <ClInclude Include="..\libx264\include\x264_config.h">
+      <Filter>libx264</Filter>
+    </ClInclude>
+    <ClInclude Include="codec.h" />
+    <ClInclude Include="resource.h">
+      <Filter>res</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="x264.bmp" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="driverproc.def" />
+    <None Include="x264_vdplugin.rc2">
+      <Filter>res</Filter>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="VirtualDub2">
+      <UniqueIdentifier>{f602ac2a-6b85-41ec-92ea-02b3a291386c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="compat">
+      <UniqueIdentifier>{c762acb7-2fa3-4d20-becc-906fcfdfa310}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="libx264">
+      <UniqueIdentifier>{cd1e633a-4533-43c7-992f-6baf513ef5b8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="res">
+      <UniqueIdentifier>{13855e75-2ab6-4b3f-a20a-feaca66db063}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="x264_vdplugin.rc">
+      <Filter>res</Filter>
+    </ResourceCompile>
+  </ItemGroup>
+</Project>

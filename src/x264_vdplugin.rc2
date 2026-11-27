@@ -1,0 +1,77 @@
+//
+// x264_vdplugin.rc2 - resources Microsoft Visual C++ does not edit directly
+//
+
+#ifdef APSTUDIO_INVOKED
+#error this file is not editable by Microsoft Visual C++
+#endif //APSTUDIO_INVOKED
+
+
+/////////////////////////////////////////////////////////////////////////////
+// Add manually edited resources here...
+
+/////////////////////////////////////////////////////////////////////////////
+
+#include "version.h"
+#include "x264vfw_config.h"
+
+/////////////////////////////////////////////////////////////////////////////
+
+IDD_HELP DIALOGEX 0, 0, HELP_DLG_WIDTH, HELP_DLG_HEIGHT
+STYLE DS_SETFONT | DS_MODALFRAME | DS_CENTER | WS_MINIMIZEBOX | WS_MAXIMIZEBOX | WS_POPUP | WS_CAPTION | WS_SYSMENU | WS_THICKFRAME
+CAPTION "x264 help"
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    DEFPUSHBUTTON   "OK",IDC_HELP_OK,HELP_OK_X,HELP_OK_Y,HELP_OK_WIDTH,HELP_OK_HEIGHT
+    PUSHBUTTON      "Copy All",IDC_HELP_COPY,HELP_COPY_X,HELP_COPY_Y,HELP_COPY_WIDTH,HELP_COPY_HEIGHT
+    EDITTEXT        IDC_HELP_CONSOLE,HELP_CONS_X,HELP_CONS_Y,HELP_CONS_WIDTH,HELP_CONS_HEIGHT,
+                    ES_MULTILINE | ES_AUTOVSCROLL | ES_AUTOHSCROLL | ES_READONLY | ES_WANTRETURN | WS_VSCROLL | WS_HSCROLL
+END
+
+IDD_LOG DIALOGEX 0, 0, LOG_DLG_WIDTH, LOG_DLG_HEIGHT
+STYLE DS_SETFONT | DS_MODALFRAME | DS_CENTER | WS_MINIMIZEBOX | WS_MAXIMIZEBOX | WS_POPUP | WS_CAPTION | WS_SYSMENU | WS_THICKFRAME
+CAPTION "x264 log"
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    DEFPUSHBUTTON   "OK",IDC_LOG_OK,LOG_OK_X,LOG_OK_Y,LOG_OK_WIDTH,LOG_OK_HEIGHT
+    PUSHBUTTON      "Copy All",IDC_LOG_COPY,LOG_COPY_X,LOG_COPY_Y,LOG_COPY_WIDTH,LOG_COPY_HEIGHT
+    LISTBOX         IDC_LOG_CONSOLE,LOG_CONS_X,LOG_CONS_Y,LOG_CONS_WIDTH,LOG_CONS_HEIGHT,
+                    LBS_HASSTRINGS | LBS_NOINTEGRALHEIGHT | LBS_NOSEL | WS_VSCROLL | WS_HSCROLL
+END
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Version
+//
+
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION VERSION_NUM
+ PRODUCTVERSION VERSION_NUM
+ FILEFLAGSMASK 0x17L
+#ifdef _DEBUG
+ FILEFLAGS 0x1L
+#else
+ FILEFLAGS 0x0L
+#endif
+ FILEOS 0x4L
+ FILETYPE 0x2L
+ FILESUBTYPE 0x0L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904b0"
+        BEGIN
+            VALUE "FileDescription", "x264 plugin for VirtualDub2"
+            VALUE "FileVersion", VERSION_STR
+            VALUE "InternalName", "x264 plugin"
+            VALUE "LegalCopyright", "Copyright (C) 2026 v0lt"
+            VALUE "OriginalFilename", "x264.vdplugin"
+            VALUE "ProductName", "x264 plugin"
+            VALUE "ProductVersion", VERSION_STR
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END

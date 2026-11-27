@@ -1,0 +1,6 @@
+; DriverProc.def : Declares the module parameters for the DLL.
+
+EXPORTS
+	DriverProc
+	Configure
+	VDDriverProc
