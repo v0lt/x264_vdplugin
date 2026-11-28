@@ -194,9 +194,6 @@ typedef struct
     HWND hCons;
     int b_visible;
 
-    /* CLI output */
-    const int b_cli_output = FALSE;
-
     /* muxing */
     int b_global_header;
     int extradata_size;

@@ -1401,8 +1401,7 @@ LRESULT x264vfw_compress_begin(CODEC *codec, BITMAPINFO *lpbiInput, BITMAPINFO *
             }
     }
 
-    /* Configure CLI output */
-    if (!codec->b_cli_output)
+    /* Configure VFW output */
     {
         if (codec->b_global_header) {
             param.b_annexb = 1; //! otherwise fails
@@ -1457,11 +1456,11 @@ LRESULT x264vfw_compress_begin(CODEC *codec, BITMAPINFO *lpbiInput, BITMAPINFO *
     }
 
 #if X264VFW_USE_VIRTUALDUB_HACK
-    codec->b_warn_frame_loss = !(codec->b_use_vd_hack || codec->b_cli_output);
+    codec->b_warn_frame_loss = codec->b_use_vd_hack ? FALSE : TRUE;
 #else
-    codec->b_warn_frame_loss = !codec->b_cli_output;
+    codec->b_warn_frame_loss = TRUE;
 #endif
-    codec->b_flush_delayed = codec->b_cli_output || param.rc.b_stat_write;
+    codec->b_flush_delayed = param.rc.b_stat_write;
 
     /* Colorspace conversion */
     x264vfw_csp_init(&codec->csp, param.i_csp, param.vui.i_colmatrix, param.vui.b_fullrange);
@@ -1496,7 +1495,7 @@ static int encode_frame(CODEC *codec, x264_picture_t *pic, x264_picture_t *pic_o
     if (i_frame_size)
     {
         *got_picture = 1;
-        if (!(codec->b_no_output || codec->b_cli_output) && buf)
+        if (!codec->b_no_output && buf)
         {
             total_size += codec->sei_size;
 #if X264VFW_USE_BUGGY_APPS_HACK
