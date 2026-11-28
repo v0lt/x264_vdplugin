@@ -70,47 +70,49 @@ static int get_csp(BITMAPINFOHEADER *hdr)
 
 static int get_csp(const VDXPixmapLayout* layout)
 {
-  switch (layout->format)
-  {
-    case nsVDXPixmap::kPixFormat_YUV420_Planar:
-          return X264_CSP_YV12;
+    using namespace nsVDXPixmap;
 
-    case nsVDXPixmap::kPixFormat_YUV422_Planar:
-          return X264_CSP_YV16;
+    switch (layout->format)
+    {
+    case kPixFormat_YUV420_Planar:
+        return X264_CSP_YV12;
 
-    case nsVDXPixmap::kPixFormat_YUV444_Planar:
-          return X264_CSP_YV24;
+    case kPixFormat_YUV422_Planar:
+        return X264_CSP_YV16;
 
-    case nsVDXPixmap::kPixFormat_XRGB8888:
-      {
-          int i_vflip = layout->pitch < 0 ? X264_CSP_VFLIP : 0;
-          return X264_CSP_BGRA | i_vflip;
-      }
+    case kPixFormat_YUV444_Planar:
+        return X264_CSP_YV24;
 
-    case nsVDXPixmap::kPixFormat_YUV420_Planar16:
-          return X264_CSP_YV12 | X264_CSP_HIGH_DEPTH;
+    case kPixFormat_XRGB8888:
+    {
+        int i_vflip = layout->pitch < 0 ? X264_CSP_VFLIP : 0;
+        return X264_CSP_BGRA | i_vflip;
+    }
 
-    case nsVDXPixmap::kPixFormat_YUV422_Planar16:
-          return X264_CSP_YV16 | X264_CSP_HIGH_DEPTH;
+    case kPixFormat_Y8:
+        return X264_CSP_I400;
 
-    case nsVDXPixmap::kPixFormat_YUV444_Planar16:
-          return X264_CSP_YV24 | X264_CSP_HIGH_DEPTH;
+    case kPixFormat_YUV420_Planar16:
+        return X264_CSP_YV12 | X264_CSP_HIGH_DEPTH;
 
-    case nsVDXPixmap::kPixFormat_XRGB64:
-      {
-          int i_vflip = layout->pitch < 0 ? X264_CSP_VFLIP : 0;
-          return X264_CSP_BGRA | i_vflip | X264_CSP_HIGH_DEPTH;
-      }
+    case kPixFormat_YUV422_Planar16:
+        return X264_CSP_YV16 | X264_CSP_HIGH_DEPTH;
 
-    case nsVDXPixmap::kPixFormat_Y8:
-          return X264_CSP_I400;
+    case kPixFormat_YUV444_Planar16:
+        return X264_CSP_YV24 | X264_CSP_HIGH_DEPTH;
 
-    case nsVDXPixmap::kPixFormat_Y16:
-          return X264_CSP_I400 | X264_CSP_HIGH_DEPTH;
+    case kPixFormat_XRGB64:
+    {
+        int i_vflip = layout->pitch < 0 ? X264_CSP_VFLIP : 0;
+        return X264_CSP_BGRA | i_vflip | X264_CSP_HIGH_DEPTH;
+    }
 
-      default:
-          return X264_CSP_NONE;
-  }
+    case kPixFormat_Y16:
+        return X264_CSP_I400 | X264_CSP_HIGH_DEPTH;
+
+    default:
+        return X264_CSP_NONE;
+    }
 }
 
 static int get_allowed_csp(CODEC *codec, BITMAPINFOHEADER *hdr, const VDXPixmapLayout* layout=0)
