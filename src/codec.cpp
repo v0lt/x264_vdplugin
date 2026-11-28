@@ -660,7 +660,7 @@ typedef enum
     OPT_SLOWFIRSTPASS,
     OPT_FULLHELP,
     OPT_FPS,
-    OPT_MUXER,
+//  OPT_MUXER,
     OPT_DEMUXER,
     OPT_INDEX,
     OPT_INTERLACED,
@@ -669,7 +669,7 @@ typedef enum
     OPT_TIMEBASE,
     OPT_PULLDOWN,
     OPT_LOG_LEVEL,
-    OPT_DTS_COMPRESSION,
+//  OPT_DTS_COMPRESSION,
     OPT_OUTPUT_CSP,
     OPT_RANGE,
 #if X264VFW_USE_VIRTUALDUB_HACK
@@ -729,9 +729,9 @@ static struct option long_options[] =
     { "frames",            required_argument, NULL, OPT_FRAMES          },
     { "seek",              required_argument, NULL, OPT_SEEK            },
     { "output",            required_argument, NULL, 'o'                 },
-    { "muxer",             required_argument, NULL, OPT_MUXER           },
+//  { "muxer",             required_argument, NULL, OPT_MUXER           },
     { "demuxer",           required_argument, NULL, OPT_DEMUXER         },
-    { "stdout",            required_argument, NULL, OPT_MUXER           },
+//  { "stdout",            required_argument, NULL, OPT_MUXER           },
     { "stdin",             required_argument, NULL, OPT_DEMUXER         },
     { "index",             required_argument, NULL, OPT_INDEX           },
     { "analyse",           required_argument, NULL, 0                   },
@@ -838,7 +838,7 @@ static struct option long_options[] =
     { "pulldown",          required_argument, NULL, OPT_PULLDOWN        },
     { "fake-interlaced",   no_argument,       NULL, 0                   },
     { "frame-packing",     required_argument, NULL, 0                   },
-    { "dts-compress",      no_argument,       NULL, OPT_DTS_COMPRESSION },
+//  { "dts-compress",      no_argument,       NULL, OPT_DTS_COMPRESSION },
     { "output-csp",        required_argument, NULL, OPT_OUTPUT_CSP      },
     { "stitchable",        no_argument,       NULL, 0                   },
     { "filler",            no_argument,       NULL, 0                   },
@@ -959,50 +959,6 @@ static int split_cmdline(const char *cmdline, char **argv, char *arg_mem)
     return argc;
 }
 
-static int select_output(const char *muxer, const char *filename, x264_param_t *param, CODEC *codec)
-{
-    const char *ext = get_filename_extension(filename);
-
-    if (!strcmp(filename, "-"))
-        return 0;
-
-    if (_stricmp(muxer, "auto"))
-        ext = muxer;
-
-    if (!_stricmp(ext, "mp4"))
-    {
-        codec->cli_output = mp4_output;
-        param->b_annexb = 0;
-        param->b_repeat_headers = 0;
-        if (param->i_nal_hrd == X264_NAL_HRD_CBR)
-        {
-            x264vfw_log(codec, X264_LOG_WARNING, "cbr nal-hrd is not compatible with mp4\n");
-            param->i_nal_hrd = X264_NAL_HRD_VBR;
-        }
-    }
-    else if (!_stricmp(ext, "mkv"))
-    {
-        codec->cli_output = mkv_output;
-        param->b_annexb = 0;
-        param->b_repeat_headers = 0;
-    }
-    else if (!_stricmp(ext, "flv"))
-    {
-        codec->cli_output = flv_output;
-        param->b_annexb = 0;
-        param->b_repeat_headers = 0;
-    }
-    else if (!_stricmp(ext, "avi"))
-    {
-        x264vfw_log(codec, X264_LOG_ERROR, "not compiled with AVI output support\n");
-        return -1;
-    }
-    else
-        codec->cli_output = raw_output;
-    codec->b_cli_output = TRUE;
-    return 0;
-}
-
 /* Parse command line for preset/tune options */
 static int parse_preset_tune(int argc, char **argv, x264_param_t *param, CODEC *codec)
 {
@@ -1098,18 +1054,6 @@ static int parse_cmdline(int argc, char **argv, x264_param_t *param, CODEC *code
                 x264vfw_log(codec, X264_LOG_WARNING, "not supported option: '%s'\n", argv[checked_optind]);
                 break;
 
-            case 'o':
-                codec->cli_output_file = optarg;
-                break;
-
-            case OPT_MUXER:
-                if (parse_enum_name(optarg, x264vfw_muxer_names, &codec->cli_output_muxer) < 0)
-                {
-                    x264vfw_log(codec, X264_LOG_ERROR, "unknown muxer '%s'\n", optarg);
-                    goto fail;
-                }
-                break;
-
             case OPT_QUIET:
                 param->i_log_level = X264_LOG_NONE;
                 break;
@@ -1144,10 +1088,6 @@ static int parse_cmdline(int argc, char **argv, x264_param_t *param, CODEC *code
             case 'r':
                 codec->b_user_ref = TRUE;
                 goto generic_option;
-
-            case OPT_DTS_COMPRESSION:
-                codec->cli_output_opt.use_dts_compress = 1;
-                break;
 
 #if X264VFW_USE_VIRTUALDUB_HACK
             case OPT_VD_HACK:
@@ -1443,13 +1383,6 @@ LRESULT x264vfw_compress_begin(CODEC *codec, BITMAPINFO *lpbiInput, BITMAPINFO *
         param.rc.psz_stat_in = stats;
     }
 
-    /* Output */
-    codec->b_cli_output = FALSE;
-    codec->cli_output_file = config->i_output_mode == 1 ? output_file : "-";
-    codec->cli_output_muxer = x264vfw_muxer_names[0];
-    memset(&codec->cli_output_opt, 0, sizeof(cli_output_opt_t));
-    codec->cli_output_opt.p_private = codec;
-
     /* Sample Aspect Ratio */
     param.vui.i_sar_width = config->i_sar_width;
     param.vui.i_sar_height = config->i_sar_height;
@@ -1513,8 +1446,6 @@ LRESULT x264vfw_compress_begin(CODEC *codec, BITMAPINFO *lpbiInput, BITMAPINFO *
     }
 
     /* Configure CLI output */
-    //if (select_output(codec->cli_output_muxer, codec->cli_output_file, &param, codec) < 0)
-    //    goto fail;
     if (!codec->b_cli_output)
     {
         if (codec->b_global_header) {
@@ -1524,11 +1455,6 @@ LRESULT x264vfw_compress_begin(CODEC *codec, BITMAPINFO *lpbiInput, BITMAPINFO *
             param.b_annexb = 1;
             param.b_repeat_headers = 1; /* VFW needs SPS/PPS before each keyframe */
         }
-    }
-    if (!codec->b_no_output && codec->b_cli_output && codec->cli_output.open_file(codec->cli_output_file, &codec->cli_hout, &codec->cli_output_opt) < 0)
-    {
-        x264vfw_log(codec, X264_LOG_ERROR, "could not open output file: '%s'\n", codec->cli_output_file);
-        goto fail;
     }
 
     /* Open the encoder */
@@ -1541,37 +1467,7 @@ LRESULT x264vfw_compress_begin(CODEC *codec, BITMAPINFO *lpbiInput, BITMAPINFO *
 
     x264_encoder_parameters(codec->h, &param);
 
-    if (codec->b_cli_output)
     {
-#if X264VFW_USE_VIRTUALDUB_HACK
-        codec->b_use_vd_hack = FALSE;
-#endif
-        if (!codec->b_no_output)
-        {
-            if (codec->cli_output.set_param(codec->cli_hout, &param) < 0)
-            {
-                x264vfw_log(codec, X264_LOG_ERROR, "can't set outfile param\n");
-                goto fail;
-            }
-            if (!param.b_repeat_headers)
-            {
-                /* Write SPS/PPS/SEI */
-                x264_nal_t *headers;
-                int i_nal;
-
-                if (x264_encoder_headers(codec->h, &headers, &i_nal) < 0)
-                {
-                    x264vfw_log(codec, X264_LOG_ERROR, "x264_encoder_headers failed\n");
-                    goto fail;
-                }
-                if (codec->cli_output.write_headers(codec->cli_hout, headers) < 0)
-                {
-                    x264vfw_log(codec, X264_LOG_ERROR, "can't write SPS/PPS/SEI to outfile\n");
-                    goto fail;
-                }
-            }
-        }
-    } else {
         if (!param.b_repeat_headers)
         {
             /* do same shit as libavcodec\libx264 */
@@ -1644,12 +1540,6 @@ static int encode_frame(CODEC *codec, x264_picture_t *pic, x264_picture_t *pic_o
     if (i_frame_size)
     {
         *got_picture = 1;
-        if (!codec->b_no_output && codec->b_cli_output)
-            if (codec->cli_output.write_frame(codec->cli_hout, nal[0].p_payload, i_frame_size, pic_out) < 0)
-            {
-                x264vfw_log(codec, X264_LOG_ERROR, "can't write frame to outfile\n");
-                return -1;
-            }
         if (!(codec->b_no_output || codec->b_cli_output) && buf)
         {
             total_size += codec->sei_size;
@@ -1827,18 +1717,7 @@ LRESULT x264vfw_compress_end(CODEC *codec)
         x264_encoder_close(codec->h);
         codec->h = NULL;
     }
-    if (codec->b_cli_output)
-    {
-        if (codec->cli_hout)
-        {
-            int64_t largest_pts = codec->conv_pic.i_pts - 1;
-            int64_t second_largest_pts = largest_pts - 1;
-            codec->cli_output.close_file(codec->cli_hout, largest_pts, second_largest_pts);
-            codec->cli_hout = NULL;
-        }
-        memset(&codec->cli_output, 0, sizeof(cli_output_t));
-        codec->b_cli_output = FALSE;
-    }
+
     x264_picture_clean(&codec->conv_pic);
     memset(&codec->conv_pic, 0, sizeof(x264_picture_t));
     codec->b_encoder_error = FALSE;

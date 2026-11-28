@@ -5,7 +5,6 @@
     <ClCompile Include="config.cpp" />
     <ClCompile Include="csp.cpp" />
     <ClCompile Include="driverproc.cpp" />
-    <ClCompile Include="output\output.cpp" />
     <ClCompile Include="vddriverproc.cpp" />
     <ClCompile Include="compat\getopt.c">
       <Filter>compat</Filter>
@@ -14,7 +13,6 @@
   <ItemGroup>
     <ClInclude Include="common.h" />
     <ClInclude Include="csp.h" />
-    <ClInclude Include="output\output.h" />
     <ClInclude Include="x264cli.h" />
     <ClInclude Include="x264vfw.h" />
     <ClInclude Include="x264vfw_config.h" />

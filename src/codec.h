@@ -80,17 +80,6 @@ inline constexpr const named_fourcc_t x264vfw_fourcc_table[] =
     { "VSSH", mmioFOURCC('V','S','S','H') }
 };
 
-inline constexpr const char* const x264vfw_muxer_names[] =
-{
-    "auto",
-    "raw",
-    "mkv",
-    "flv",
-    "mp4",
-    "avi",
-    nullptr
-};
-
 inline constexpr const char* const x264vfw_log_level_names[] =
 {
     "none",

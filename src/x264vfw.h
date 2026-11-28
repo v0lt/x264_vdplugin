@@ -20,7 +20,6 @@
 
 #include "csp.h"
 #include "x264cli.h"
-#include "output/output.h"
 #include "resource.h"
 #include "vd2/plugin/vdplugin.h"
 #include "vd2/plugin/vdinputdriver.h"
@@ -197,12 +196,7 @@ typedef struct
     int b_visible;
 
     /* CLI output */
-    int b_cli_output;
-    const char *cli_output_file;
-    const char *cli_output_muxer;
-    cli_output_t cli_output;
-    cli_output_opt_t cli_output_opt;
-    hnd_t cli_hout;
+    const int b_cli_output = FALSE;
 
     /* muxing */
     int b_global_header;

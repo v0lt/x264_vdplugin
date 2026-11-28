@@ -1752,9 +1752,6 @@ static void help(char *buffer, int longhelp)
     H0( "\r\n" );
     H0( "Input/Output:\r\n" );
     H0( "\r\n" );
-    H0( "  -o, --output <string>       Specify output file\r\n" );
-    H1( "      --muxer <string>        Specify output container format [\"%s\"]\r\n"
-        "                                  - %s\r\n", x264vfw_muxer_names[0], stringify_names( buf, x264vfw_muxer_names ) );
     H0( "      --sar width:height      Specify Sample Aspect Ratio\r\n" );
     H0( "      --fps <float|rational>  Specify framerate\r\n" );
     H0( "      --level <string>        Specify level (as defined by Annex A)\r\n" );
@@ -1784,7 +1781,6 @@ static void help(char *buffer, int longhelp)
     H2( "      --sps-id <integer>      Set SPS and PPS id numbers [%d]\r\n", defaults->i_sps_id );
     H2( "      --aud                   Use access unit delimiters\r\n" );
     H2( "      --force-cfr             Force constant framerate timestamp generation\r\n" );
-    H2( "      --dts-compress          Eliminate initial delay with container DTS hack\r\n" );
     H0( "\r\n" );
 }
 
