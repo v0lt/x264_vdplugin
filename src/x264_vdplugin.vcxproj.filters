@@ -13,7 +13,6 @@
   <ItemGroup>
     <ClInclude Include="common.h" />
     <ClInclude Include="csp.h" />
-    <ClInclude Include="x264cli.h" />
     <ClInclude Include="x264vfw.h" />
     <ClInclude Include="x264vfw_config.h" />
     <ClInclude Include="..\vd2\h\vd2\plugin\vdinputdriver.h">

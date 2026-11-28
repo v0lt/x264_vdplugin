@@ -173,7 +173,6 @@
     <ClInclude Include="compat\getopt.h" />
     <ClInclude Include="csp.h" />
     <ClInclude Include="resource.h" />
-    <ClInclude Include="x264cli.h" />
     <ClInclude Include="x264vfw.h" />
     <ClInclude Include="x264vfw_config.h" />
   </ItemGroup>

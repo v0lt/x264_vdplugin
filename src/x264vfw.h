@@ -19,7 +19,6 @@
 #include <vfw.h>
 
 #include "csp.h"
-#include "x264cli.h"
 #include "resource.h"
 #include "vd2/plugin/vdplugin.h"
 #include "vd2/plugin/vdinputdriver.h"
