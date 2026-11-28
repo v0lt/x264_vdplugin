@@ -128,7 +128,7 @@ END
 
 3 TEXTINCLUDE 
 BEGIN
-    "#include ""res\\x264_vdplugin.rc2""\r\n"
+    "#include ""x264_vdplugin.rc2""\r\n"
     "\0"
 END
 

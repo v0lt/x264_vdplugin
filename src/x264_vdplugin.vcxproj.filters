@@ -39,9 +39,6 @@
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <Image Include="x264.bmp" />
-  </ItemGroup>
-  <ItemGroup>
     <None Include="driverproc.def" />
     <None Include="x264_vdplugin.rc2">
       <Filter>res</Filter>
@@ -65,5 +62,10 @@
     <ResourceCompile Include="x264_vdplugin.rc">
       <Filter>res</Filter>
     </ResourceCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="x264.bmp">
+      <Filter>res</Filter>
+    </Image>
   </ItemGroup>
 </Project>
